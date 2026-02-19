@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehsan Ghari | Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #FF9900;
+            --text: #ffffff;
+            --gray: #888888;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; position: fixed; width: 100%; top: 0;
+            background: rgba(5,5,5,0.85); backdrop-filter: blur(15px); z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--accent); text-decoration: none; }
+        
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; opacity: 0.7; }
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+        /* --- HERO --- */
+        .hero { padding: 180px 20px 60px; text-align: center; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* --- MARQUEE SYSTEM --- */
+        .marquee-section { 
+            padding: 40px 0; overflow: hidden; width: 100%; position: relative; border-bottom: 1px solid #111; 
+            scroll-margin-top: 80px;
+        }
+        .marquee-title { text-align: center; margin-bottom: 25px; color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 3px; opacity: 0.7; }
+        
+        .marquee-track { display: flex; width: max-content; gap: 25px; padding: 20px 0; will-change: transform; }
+
+        /* استایل اختصاصی برای بخش Trusted By (فاصله بیشتر) */
+        #trusted-track .marquee-track {
+            gap: 200px; /* فاصله زیاد بین لوگوها */
+        }
+        #trusted-track .item {
+            opacity: 0.5; /* کمی کمرنگ‌تر برای شیک بودن */
+        }
+        #trusted-track .item:hover {
+            opacity: 1;
+        }
+
+        @keyframes scroll-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes scroll-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+        .move-left { animation: scroll-l var(--speed, 100s) linear infinite; }
+        .move-right { animation: scroll-r var(--speed, 100s) linear infinite; }
+        
+        .marquee-track:hover .item { opacity: 0.4; filter: blur(2px) grayscale(0.3); }
+        
+        .item { flex-shrink: 0; transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1); cursor: pointer; position: relative; }
+        .item:hover { 
+            opacity: 1 !important; filter: blur(0) grayscale(0) !important;
+            transform: scale(1.08) translateY(-10px); 
+            box-shadow: 0 15px 50px rgba(255, 153, 0, 0.45); 
+            z-index: 10; 
+        }
+
+        /* SIZES */
+        .client-circle { width: 85px; height: 85px; border-radius: 50%; background: #111; padding: 15px; }
+        .thumb-item { width: 360px; aspect-ratio: 16/9; }
+        .story-item { width: 200px; aspect-ratio: 9/16; }
+        .poster-item { width: 270px; aspect-ratio: 3/4; }
+        .banner-item { width: 520px; aspect-ratio: 16/9; }
+
+        /* --- ABOUT & BUTTON --- */
+        .about-section { 
+            padding: 100px 10%; display: flex; align-items: center; justify-content: center; gap: 60px; background: #080808; 
+            scroll-margin-top: 80px;
+        }
+        .about-text { flex: 1; max-width: 500px; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; color: #fff; }
+        .order-btn {
+            display: inline-block; margin-top: 30px; padding: 16px 40px;
+            background: var(--accent); color: #000; font-weight: 800;
+            text-decoration: none; border-radius: 50px; text-transform: uppercase;
+            letter-spacing: 1px; transition: 0.3s; border: none; cursor: pointer;
+        }
+        .order-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 153, 0, 0.4); }
+        .about-image-wrap { flex: 0 0 350px; height: 350px; border-radius: 50%; border: 3px solid var(--accent); overflow: hidden; }
+
+        /* --- MODAL FORM --- */
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        .modal-content {
+            background: #111; padding: 40px; border-radius: 24px; width: 90%; max-width: 500px;
+            border: 1px solid #333; position: relative; text-align: center;
+        }
+        .close-modal { position: absolute; top: 20px; right: 20px; color: #fff; cursor: pointer; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; color: #888; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px; background: #000; border: 1px solid #333;
+            color: #fff; border-radius: 8px; outline: none; transition: 0.3s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px; text-align: center; border-top: 1px solid #111; }
+        .socials { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .socials a { color: #fff; transition: 0.3s; }
+        .socials a:hover { color: var(--accent); transform: scale(1.2); }
+
+        @media (max-width: 900px) { 
+            .about-section { flex-direction: column-reverse; text-align: center; } 
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">EHSAN<span>GHARI</span></a>
+        <div class="nav-links">
+            <a href="#thumbnails">Thumbnails</a>
+            <a href="#stories">Stories</a>
+            <a href="#posters">Posters</a>
+            <a href="#banners">Banners</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Visual Impact<br><span>That Clicks.</span></h1>
+        <p>I design high-CTR thumbnails and motion graphics for creators.</p>
+    </section>
+
+    <div id="trusted-track" class="marquee-section">
+        <div class="marquee-title">Trusted By</div>
+        <div class="marquee-track move-left" style="--speed: 150s;"> <div class="item client-circle"><img src="https://i.ibb.co/5hkmrS8c/channels4-profile-7.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/6RVPdt8V/channels4-profile-6.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/Kc806tcN/channels4-profile-5.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/3mHcP3vR/channels4-profile-4.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/spVLm9Qj/channels4-profile-3.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/R4tbFywJ/channels4-profile-2.jpg"></div>
+            <div class="item client-circle"><img src="https://i.ibb.co/G4LByVV4/channels4-profile-1.jpg"></div>
+        </div>
+    </div>
+
+    <div id="thumbnails" class="marquee-section" style="background: #080808;">
+        <div class="marquee-title">Featured Thumbnails</div>
+        <div class="marquee-track move-right" style="--speed: 1000s;">
+            <div class="item thumb-item"><img src="https://i.ibb.co/VYBJMzFZ/photo-2026-01-28-12-11-10.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/FkNdJrkz/photo-2026-01-28-12-09-3213.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/zTBY9cMC/photo-2026-01-28-12-10-47.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/ZpHyjkB8/photo-2026-01-28-12-10-43.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/JwLQH67s/photo-2026-01-28-12-10-40.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/wZbzzNF5/photo-2026-01-28-12-10-38.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/ksGb3zyL/photo-2026-01-28-12-10-35.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/1YK9Zqhc/photo-2026-01-28-12-10-31.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/CsBWTwVn/photo-2026-01-28-12-10-28.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/845TGYn6/photo-2026-01-28-12-10-24.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/KcbTqxs2/photo-2026-01-28-12-10-14.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/gbTcLj73/photo-2026-01-28-12-10-11.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/0jKVD7jZ/photo-2026-01-28-12-10-08.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/BKdLc2BY/photo-2026-01-28-12-09-59.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/0S0vrpF/photo-2026-01-28-12-09-56.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/C3pN35DR/photo-2026-01-28-12-09-53.jpg"></div>
+            <div class="item thumb-item"><img src="https://i.ibb.co/QFXX0MJP/photo-2026-01-28-12-09-43.jpg"></div>
+        </div>
+    </div>
+
+    <div id="stories" class="marquee-section">
+        <div class="marquee-title">Social Stories</div>
+        <div class="marquee-track move-left" style="--speed: 500s;">
+            <div class="item story-item"><img src="https://i.ibb.co/wZ3KS09D/photo-2026-01-06-23-46-36.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/Sw0gf8gW/photo-2026-01-06-23-46-52.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/6RXPf5QH/photo-2026-01-06-23-46-58.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/q3C8TbQW/photo-2026-01-06-23-47-00.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/39HbBxCY/photo-2026-01-06-23-47-03.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/My3ZBd7b/photo-2026-01-06-23-47-07.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/RGPwNyXp/photo-2026-01-06-23-47-11.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/FbpHvM0c/photo-2026-01-06-23-47-15.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/W4twbYCF/photo-2026-01-06-23-47-19.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/Xx5kVwF7/photo-2026-01-06-23-47-28.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/1Gwdn3qK/photo-2026-01-06-23-47-40.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/HfdGPf8v/photo-2026-01-06-23-47-45.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/SXQysJCJ/photo-2026-01-06-23-47-51.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/zWVvjK42/photo-2026-01-06-23-47-55.jpg"></div>
+            <div class="item story-item"><img src="https://i.ibb.co/PZ5R1psh/photo-2026-01-06-23-48-01.jpg"></div>
+        </div>
+    </div>
+
+    <div id="posters" class="marquee-section" style="background: #080808;">
+        <div class="marquee-title">Creative Posters</div>
+        <div class="marquee-track move-right" style="--speed: 500s;">
+            <div class="item poster-item"><img src="https://i.ibb.co/r2DN2WWz/photo-2026-01-28-13-59-56.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/4ZtLptXB/photo-2026-01-28-13-59-42.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/WNFh0KNm/photo-2026-01-28-13-59-40.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/SDh1bc9s/photo-2026-01-28-13-59-37.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/kV8dyBsV/photo-2026-01-28-13-59-32.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/JFkvvH3M/photo-2026-01-28-13-59-29.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/VWmxfdyf/photo-2026-01-28-13-59-26.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/5hLJHXKg/photo-2026-01-28-13-59-22.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/Hk9m67B/photo-2026-01-28-13-59-19.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/qY88ZqMK/photo-2026-01-28-13-59-16.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/HD8QnCmF/photo-2026-01-28-13-59-10.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/ZR2zh3Bm/photo-2026-01-28-13-59-03.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/KjzHbvmt/photo-2026-01-28-13-59-00.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/Sw2wbyzs/photo-2026-01-28-13-58-57.jpg"></div>
+            <div class="item poster-item"><img src="https://i.ibb.co/wZm9xB2F/photo-2026-01-28-13-58-39.jpg"></div>
+        </div>
+    </div>
+
+    <div id="banners" class="marquee-section">
+        <div class="marquee-title">Website Banners</div>
+        <div class="marquee-track move-left" style="--speed: 500s;">
+            <div class="item banner-item"><img src="https://i.ibb.co/kgH5Mpwb/photo-2026-01-28-14-03-59.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/6cHJmFkH/photo-2026-01-28-14-03-57.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/hFxDdb66/photo-2026-01-28-14-03-54.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/Mk5y8gRD/photo-2026-01-28-14-03-50.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/BKcJfgnh/photo-2026-01-28-14-03-46.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/5JcrqQS/photo-2026-01-28-14-03-43.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/sdT5St0t/photo-2026-01-28-14-03-41.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/hFzNMcMg/photo-2026-01-28-14-03-39.jpg"></div>
+            <div class="item banner-item"><img src="https://i.ibb.co/4ZyhgBqY/photo-2026-01-28-14-03-28.jpg"></div>
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <div class="about-text">
+            <h2>About Me</h2>
+            <p><strong>Hi, I'm Ehsan!</strong> I specialized in high-end thumbnails and motion graphics. I help creators maximize their reach through psychological design and high-quality visual storytelling.</p>
+            <button class="order-btn" onclick="openModal()">Order Now</button>
+        </div>
+        <div class="about-image-wrap"><img src="https://i.ibb.co/DfdpQJ99/Background.png" alt="Ehsan"></div>
+    </section>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()"><i data-feather="x"></i></span>
+            <h2 style="color:var(--accent); margin-bottom: 25px;">Project Details</h2>
+            
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <label>Project Type</label>
+                    <select name="service" required>
+                        <option value="Thumbnail">Thumbnail Design</option>
+                        <option value="Story">Social Media Story</option>
+                        <option value="Poster">Creative Poster</option>
+                        <option value="Banner">Website Banner</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Estimated Budget</label>
+                    <input type="text" name="budget" placeholder="e.g. $50 - $200" required>
+                </div>
+                <div class="form-group">
+                    <label>Project Description</label>
+                    <textarea name="description" rows="4" placeholder="Briefly explain your vision..." required></textarea>
+                </div>
+                <button type="submit" class="order-btn" style="width: 100%;">Submit & Send Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="socials">
+            <a href="https://instagram.com/YOUR_ID" target="_blank"><i data-feather="instagram"></i></a>
+            <a href="mailto:ehsanghary@gmail.com"><i data-feather="mail"></i></a>
+        </div>
+        <p>&copy; 2026 Ehsan Ghari. Professional Creative Studio.</p>
+    </footer>
+
+    <script>
+        feather.replace();
+        
+        // جادوی تکرار هوشمند برای هر بخش جداگانه
+        document.querySelectorAll('.marquee-track').forEach(track => {
+            const items = Array.from(track.children);
+            const parentSection = track.closest('.marquee-section');
+            
+            // اگر بخش Trusted By بود (آیدی trusted-track)، کمتر کپی کن
+            // اگر بقیه بخش‌ها بود، ۱۰ بار کپی کن
+            const loopCount = parentSection.id === 'trusted-track' ? 4 : 10; 
+
+            for(let i=0; i < loopCount; i++) {
+                items.forEach(item => {
+                    const clone = item.cloneNode(true);
+                    track.appendChild(clone);
+                });
+            }
+        });
+
+        function openModal() { document.getElementById('orderModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('orderModal').style.display = 'none'; }
+        window.onclick = (e) => { if(e.target == document.getElementById('orderModal')) closeModal(); }
+    </script>
+</body>
+</html>
